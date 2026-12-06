@@ -2,7 +2,7 @@
 import React from 'react';
 import { GradientBadge, Card, Tag } from './styled-components';
 import { Experience } from '@/data/experience';
-import { formatDateRange, calculateDuration } from '@/utils/date-utils';
+import { formatDateRange } from '@/utils/date-utils';
 
 type TimelineItemProps = {
   experience: Experience;
@@ -31,9 +31,9 @@ export const TimelineItem = ({
         <Card className="p-4 sm:p-6 md:p-8">
           {/* Date badge with mobile optimization */}
           <GradientBadge gradient={experience.color} className="mb-3 sm:mb-4 text-xs sm:text-sm">
-            <span className="block sm:inline">{formatDateRange(experience.startDate, experience.endDate)}</span>
-            <span className="block sm:inline sm:ml-2 text-xs opacity-70 mt-1 sm:mt-0">
-              ({calculateDuration(experience.startDate, experience.endDate)})
+            <span className="block sm:inline">
+              {experience.period ??
+                formatDateRange(experience.startDate, experience.endDate)}
             </span>
           </GradientBadge>
           

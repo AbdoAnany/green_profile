@@ -32,10 +32,10 @@ const Footer = () => {
               Abdelrahman Anany
             </h3>
             <p className="text-white/70 text-base sm:text-lg">
-              Flutter Developer & Software Engineer
+              Senior Mobile Engineer
             </p>
             <p className="text-white/50 text-sm mt-1 sm:mt-2">
-              Building the future, one app at a time
+              Production Flutter for Saudi, GCC, and remote roles
             </p>
           </div>
 

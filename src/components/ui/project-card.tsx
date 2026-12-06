@@ -30,6 +30,12 @@ export const ProjectCard = ({ project, index, featured = false }: ProjectCardPro
           src={project.image}
           alt={project.title}
           className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:filter group-hover:brightness-110"
+          onError={(event) => {
+            const image = event.currentTarget;
+            if (image.dataset.fallbackApplied === "true") return;
+            image.dataset.fallbackApplied = "true";
+            image.src = "/img/placeholder-image.webp";
+          }}
         />
           
         {/* Gradient Overlay with enhanced visibility for text elements */}

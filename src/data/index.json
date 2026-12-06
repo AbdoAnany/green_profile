@@ -28,6 +28,14 @@
 
   "portfolio": [
     {
+      "id": "0",
+      "src": "/img/tawuniya.webp",
+      "title": "Tawuniya | التعاونية",
+      "description": "Tawuniya Super App is the official insurance app for The Company for Cooperative Insurance in Saudi Arabia. Customers can manage policies, submit and track claims, renew coverage, find healthcare providers, and use the Tawuniya Vitality wellness program.",
+      "link": "https://play.google.com/store/apps/details?id=com.dxp.TawuniyaInsurance",
+      "btn": "Google Play"
+    },
+    {
       "id": "1",
       "src": "/img/placeholder-image-6.webp",
       "title": "GLC Express",
@@ -63,7 +71,7 @@
 
     {
       "id": "5",
-      "src": "/img/dd.webp",
+      "src": "/img/dd.jpg",
       "title": "Dolato",
       "description": "Developed a visually appealing interface for showcasing Ice Cream Mini Sticks and Ice Cakes. Implemented easy order placement, address selection, and pick-up/delivery options. Integrated a branch locator and loyalty points system. Also, point of sale,  enhanced customer experience.",
       "link": "https://youtu.be/1E5zrQcyINE",

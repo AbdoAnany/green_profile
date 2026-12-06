@@ -80,7 +80,7 @@ const Skills = () => {  return (
             
             <SectionHeader 
               title="Skills & Technologies" 
-              subtitle="Cutting-edge technologies and proven methodologies for exceptional results"
+              subtitle="Tools I use on production Flutter apps."
             />
           </div>
           

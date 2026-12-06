@@ -22,12 +22,8 @@ export interface HeroData {
     title: string;
     content: [string, string?, string?]; // Array to allow for multi-paragraph content
   };
-  stats: {
-    experience: string;
-    projects: string;
-    technologies: string;
-    satisfaction: string;
-  };
+  headline: [string, string, string];
+  stats: ReadonlyArray<{ value: string; label: string }>;
   buttons: {
     primary: {
       text: string;
@@ -43,45 +39,45 @@ export interface HeroData {
 export const heroData: HeroData = {
   profile: {
     name: "Abdelrahman Anany",
-    title: "Creative Flutter Developer",
-    subtitle: "Flutter",
+    title: "Senior Mobile Engineer",
+    subtitle: "specializing in Flutter",
     description:
-      "Shaping the future of mobile with breathtaking design and lightning-fast performance.",
-    image: "/img/me.png",
+      "I build and improve production-grade mobile products with Flutter — from architecture and complex product journeys to performance, payments, reliability, and release engineering.",
+    image: "/img/me.jpg",
     imageAlt: "Profile picture of Abdelrahman Anany",
   },
   story: {
-    title: "  Passionate about creating exceptional mobile experiences",
+    title: "Production Flutter, from architecture through release.",
     content: [
-      "I'm a passionate Flutter developer with a strong background in computer science  and a love for creating innovative mobile applications. With experience across multiple industries, I specialize in building scalable, user-friendly apps that solve real-world problems.",
-      "  My journey in software development has taken me through various exciting projects, from e-commerce platforms to logistics solutions. I'm always eager to learn new technologies and apply best practices in clean architecture and testing.",
-      "I started my career as a Flutter developer, focusing on creating beautiful and functional mobile applications. Over the years, I've honed my skills in various technologies and frameworks, always striving to deliver the best user experience.",
+      "I build and improve production-grade mobile products with Flutter — from architecture and complex product journeys to performance, payments, reliability, and release engineering.",
+      "Currently building production mobile experiences at Tawuniya, across complex insurance journeys and large-scale releases.",
     ],
   },
   status: {
     available: true,
-    message: "Available for new opportunities",
+    message: "Available for senior mobile roles",
   },
   social: {
     github: "https://github.com/AbdoAnany",
     linkedin: "https://www.linkedin.com/in/abd-elrahman-anany-8132071b1/",
     resume:
       "https://drive.google.com/file/d/1BPAUQVC15DQ021R_03zxnddgWXsoRwGf/view?pli=1",
-    email: "mailto:eng.abdelrahman.anany@gmail.com",
+    email: "mailto:hello@anany.io",
   },
-  stats: {
-    experience: "3+",
-    projects: "10+",
-    technologies: "10+",
-    satisfaction: "100%",
-  },
+  headline: ["Senior", "Mobile", "Engineer"],
+  stats: [
+    { value: "5+", label: "Years building software" },
+    { value: "1M+", label: "Google Play users" },
+    { value: "V2 → V4", label: "Platform migration" },
+    { value: "15+", label: "Engineers on the mobile team" },
+  ],
   buttons: {
     primary: {
-      text: "Hire Me",
+      text: "Contact",
       action: "#contact",
     },
     secondary: {
-      text: "View Work",
+      text: "View work",
       action: "#projects",
     },
   },
