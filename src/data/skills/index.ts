@@ -47,30 +47,30 @@ export interface TechIcon {
 // Main skill categories
 export const skillCategories: SkillCategory[] = [
   {
-    title: "Frontend",
+    title: "Mobile engineering",
     icon: Smartphone,
-    skills: ["Flutter", "Dart", "Material-UI", "React",],
+    skills: ["Flutter", "Dart", "iOS", "Android"],
     color: "from-teal-600 to-dark-700",
     iconColor: "text-teal-400"
   },
   {
-    title: "Backend & DB",
+    title: "Architecture",
     icon: Database,
-    skills: ["Python", "Node.js", "Firebase", "MongoDB",],
+    skills: ["Clean Architecture", "Riverpod", "Provider", "Melos"],
     color: "from-dark-600 to-teal-600",
     iconColor: "text-yellow-400"
   },
   {
-    title: "DevOps & Tools",
+    title: "Production",
     icon: Settings,
-    skills: ["GitHub Actions", "Docker",  "CI/CD", "Git"],
+    skills: ["Fastlane", "TestFlight", "CI/CD", "Crash analysis"],
     color: "from-teal-600 to-yellow-500",
     iconColor: "text-teal-400"
   },
   {
-    title: "Architecture",
+    title: "Integration",
     icon: TestTube,
-    skills: ["Clean Architecture", "BLoC Pattern", "Unit Testing", "TDD"],
+    skills: ["REST APIs", "Firebase", "Apple Pay", "WebSockets"],
     color: "from-yellow-500 to-teal-600",
     iconColor: "text-yellow-400"
   }

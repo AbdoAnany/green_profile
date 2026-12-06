@@ -5,12 +5,14 @@ import { BackgroundTechIcons } from '@/components/ui/background-tech-icons';
 import { GeometricShapes, CircuitPattern } from '@/components/ui/geometric-shapes';
 import { FloatingShapes, GlowEffect } from '@/components/ui/section-animations';
 import { techIcons } from '@/data/skills/data-enhanced';
+import { heroData } from '@/data/hero/hero-data';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    message: ''
+    message: '',
+    website: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
@@ -24,17 +26,57 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    if (isSubmitting) return;
 
-    // Simulate form submission
-    setTimeout(() => {
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    if (!name || !email || message.length < 8) {
       toast({
-        title: "Message Sent!",
-        description: "Thank you for your message. I'll get back to you soon!",
+        title: "Check the form",
+        description: "Please fill in your name, a valid email, and a short message.",
+        variant: "destructive",
       });
-      setFormData({ name: '', email: '', message: '' });
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          website: formData.website,
+        }),
+      });
+
+      const payload = await response.json().catch(() => null);
+      if (!response.ok || !payload?.ok) {
+        throw new Error(payload?.error || "Could not send the message.");
+      }
+
+      toast({
+        title: "Message sent",
+        description: "Thanks — I’ll get back to you soon.",
+      });
+      setFormData({ name: "", email: "", message: "", website: "" });
+    } catch (error) {
+      const description =
+        error instanceof Error
+          ? error.message
+          : "Could not send the message. Please email me directly.";
+      toast({
+        title: "Message not sent",
+        description,
+        variant: "destructive",
+      });
+    } finally {
       setIsSubmitting(false);
-    }, 1000);
+    }
   };  return (    
     <section id="contact" className="py-16 sm:py-20 lg:py-24 px-3 sm:px-4 md:px-6 bg-gradient-to-br from-dark-900 via-dark-700 to-dark-800 relative overflow-hidden">
       {/* Enhanced Background Effects with Dark Teal Yellow Theme */}
@@ -95,7 +137,7 @@ const Contact = () => {
             Get In Touch
           </h2>
           <p className="text-base sm:text-lg lg:text-xl text-white/70 max-w-2xl mx-auto mb-6 sm:mb-8 px-2">
-            I'm always open to discussing new projects, creative ideas or opportunities to be part of your vision.
+            Senior Flutter and mobile roles, production systems, and teams that ship.
           </p>
         </div>        <div className="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12">          
           {/* Contact Information */}
@@ -105,15 +147,13 @@ const Contact = () => {
                 Let's Work Together
               </h3>
               <p className="text-white/80 text-base sm:text-lg leading-relaxed mb-6 sm:mb-8">
-                I'm always interested in new opportunities and exciting projects. 
-                Whether you have a project in mind or just want to chat about technology, 
-                feel free to reach out!
+                Open to senior mobile roles in Saudi Arabia, the GCC, and remote teams.
               </p>
             </div>
             
             <div className="space-y-4 sm:space-y-6">
               <a
-                href="mailto:dev@abdoanany.com"
+                href={heroData.social.email}
                 className="flex items-center gap-3 sm:gap-4 text-white/80 hover:text-white transition-colors duration-300 group glass-card glass-card-hover rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-transparent hover:border-teal-500/30 min-h-[80px] sm:min-h-[88px] touch-target"
               >
                 <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-r from-teal-500 to-teal-600 rounded-xl sm:rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg shadow-teal-500/20 flex-shrink-0">
@@ -121,7 +161,7 @@ const Contact = () => {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="font-bold text-white text-base sm:text-lg">Email</div>
-                  <div className="text-white/80 group-hover:text-teal-400 transition-colors duration-300 text-sm sm:text-base truncate">dev@abdoanany.com</div>
+                  <div className="text-white/80 group-hover:text-teal-400 transition-colors duration-300 text-sm sm:text-base truncate">{heroData.social.email.replace(/^mailto:/, "")}</div>
                 </div>
               </a>
               
@@ -145,6 +185,18 @@ const Contact = () => {
             <h3 className="text-xl sm:text-2xl font-bold text-white mb-6 sm:mb-8 text-center">Send a Message</h3>
             
             <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="website">Website</label>
+                <input
+                  type="text"
+                  id="website"
+                  name="website"
+                  value={formData.website}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
               <div>
                 <label htmlFor="name" className="block text-sm font-semibold text-white/90 mb-2 sm:mb-3">
                   Name <span className="text-teal-400">*</span>

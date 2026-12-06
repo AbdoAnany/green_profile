@@ -63,30 +63,20 @@ const About = () => {
               ref={statsRef}
               className="grid grid-cols-2 gap-4 sm:gap-6 scroll-fade-in"
             >
-              <div className="glass-card glass-card-hover p-4 sm:p-6 rounded-xl sm:rounded-2xl text-center transform hover:scale-105 transition-transform duration-300 animate-slide-in-left">
-                <div className="text-2xl sm:text-3xl font-bold text-gradient mb-1 sm:mb-2">
-                  {heroData.stats.experience}
+              {heroData.stats.map((item, index) => (
+                <div
+                  key={item.label}
+                  className="glass-card glass-card-hover p-4 sm:p-6 rounded-xl sm:rounded-2xl text-center transform hover:scale-105 transition-transform duration-300 animate-slide-in-left"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <div className="text-2xl sm:text-3xl font-bold text-gradient mb-1 sm:mb-2">
+                    {item.value}
+                  </div>
+                  <div className="text-sm sm:text-base text-white/70">
+                    {item.label}
+                  </div>
                 </div>
-                <div className="text-sm sm:text-base text-white/70">Years Experience</div>
-              </div>
-              <div className="glass-card glass-card-hover p-4 sm:p-6 rounded-xl sm:rounded-2xl text-center transform hover:scale-105 transition-transform duration-300 animate-slide-in-right" style={{animationDelay: '0.1s'}}>
-                <div className="text-2xl sm:text-3xl font-bold text-gradient mb-1 sm:mb-2">
-                  {heroData.stats.projects}
-                </div>
-                <div className="text-sm sm:text-base text-white/70">Projects Completed</div>
-              </div>
-              <div className="glass-card glass-card-hover p-4 sm:p-6 rounded-xl sm:rounded-2xl text-center transform hover:scale-105 transition-transform duration-300 animate-slide-in-left" style={{animationDelay: '0.2s'}}>
-                <div className="text-2xl sm:text-3xl font-bold text-gradient mb-1 sm:mb-2">
-                  {heroData.stats.technologies}
-                </div>
-                <div className="text-sm sm:text-base text-white/70">Technologies</div>
-              </div>
-              <div className="glass-card glass-card-hover p-4 sm:p-6 rounded-xl sm:rounded-2xl text-center transform hover:scale-105 transition-transform duration-300 animate-slide-in-right" style={{animationDelay: '0.3s'}}>
-                <div className="text-2xl sm:text-3xl font-bold text-gradient mb-1 sm:mb-2">
-                  {heroData.stats.satisfaction}
-                </div>
-                <div className="text-sm sm:text-base text-white/70">Client Satisfaction</div>
-              </div>
+              ))}
             </div>
           </div>
 

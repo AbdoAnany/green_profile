@@ -1,36 +1,9 @@
-// Projects data
-import { LucideIcon, Star, Users, Download } from "lucide-react";
-
-// Project statistics type
-export type ProjectStats = {
-  downloads?: string;
-  rating?: string;
-  users?: string;
-  // stars?: string;
-  // forks?: string;
-};
-
-// Project data type
-export type Project = {
-  date: string | number | Date;
-  title: string;
-  description: string;
-  image: string;
-  technologies: string[];
-  githubUrl?: string | null;
-  liveUrl: string;
-  featured: boolean;
-  stats: ProjectStats;
-  category: string;
-};
-// Project statistics type
 export type ProjectStats = {
   downloads?: string;
   rating?: string;
   users?: string;
 };
 
-// Project data type
 export type Project = {
   date?: string | number | Date;
   title: string;
@@ -45,133 +18,111 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  //    {
-  //   "id": "7",
-  //   "src": "/img/game_view.webp",
-
-  //   "title": "GameBoo",
-  //   "description": "GameBoo is an innovative gaming platform that offers a diverse range of games for players of all ages. With a user-friendly interface and engaging gameplay, it aims to provide an enjoyable gaming experience.",
-  //   "link": "https://play.google.com/store/apps/details?id=com.abdoanany.gameboo&pli=1",
-  //   "btn": "Google Play"
-  // }
   {
-    title: "GameBoo App",
-    date: "2025-07-01",
+    title: "Tawuniya Super App",
+    date: "2024",
     description:
-      "GameBoo is an innovative gaming platform that offers a diverse range of games for players of all ages. With a user-friendly interface and engaging gameplay, it aims to provide an enjoyable gaming experience.",
-    image: "/img/game_view.webp",
-    technologies: ["Flutter", "Firebase", "Game Development", "REST API"],
+      "Official insurance app for The Company for Cooperative Insurance in Saudi Arabia. I worked on Motor, Travel, and MyFamily as the app moved from V2 toward V4, and contributed to Apple Pay, Tamara, and Sadad.",
+    image: "/img/tawuniya.webp",
+    technologies: ["Flutter", "Riverpod", "GoRouter", "Melos", "Fastlane"],
     githubUrl: null,
     liveUrl:
-      "https://play.google.com/store/apps/details?id=com.abdoanany.gameboo&pli=1",
+      "https://play.google.com/store/apps/details?id=com.dxp.TawuniyaInsurance",
     featured: true,
-    stats: { downloads: "10+", rating: "4.5", users: "5+" },
-    category: "Gaming",
+    stats: { downloads: "1M+" },
+    category: "Insurance",
   },
   {
-    title: "GLC EXPRESS Mobile App",
-    date: "2023-01-15",
+    title: "GLC EXPRESS",
+    date: "2021",
     description:
-      "GLC Paints views painters not merely as clients but as essential partners in their success. To show appreciation, GLC Paints has introduced the GLC Express app, which tracks points earned by painters with each purchase.",
+      "Loyalty app for painters. It tracks points earned with each purchase. Express has 500K+ downloads and a 4.3 store rating.",
     image: "/img/placeholder-image-6.webp",
-    technologies: ["Flutter", "Firebase", "Google Maps", "OCR", "REST API"],
+    technologies: ["Flutter", "Firebase", "Fastlane"],
     githubUrl: null,
     liveUrl: "https://apps.apple.com/eg/app/glc-express/id1543854449",
     featured: true,
-    stats: { downloads: "100K+", rating: "3.8", users: "50K+" },
+    stats: { downloads: "500K+", rating: "4.3" },
     category: "Mobile App",
   },
   {
     title: "GLC Quick",
-    date: "2023-06-15",
+    date: "2021",
     description:
-      "It ensures instant client-agent communication with a Real-time Chat and boosts efficiency with Quick Answers and an Advanced Database Search for streamlined operations after working hours, delivering pre-recorded responses.",
+      "After-hours agent replies: real-time chat, canned answers, and database search.",
     image: "/img/aaaaaa.webp",
-    technologies: ["Flutter", "Firebase", "Real-time Chat", "Database Search"],
+    technologies: ["Flutter", "Firebase", "WebSocket"],
     githubUrl: null,
     liveUrl:
       "https://play.google.com/store/apps/details?id=com.glcpaints.glcpaintshrweb&pcampaignid=web_share",
-    featured: true,
-    stats: { downloads: "50K+", rating: "4.2", users: "25K+" },
+    featured: false,
+    stats: {},
     category: "Communication",
   },
   {
-    title: "سوق الجملة (Wholesale Market)",
-    date: "2023-08-20",
-    description:
-      "This displays popular products on the home page, allows users to save favorite products, view detailed product information, manage cart with total prices, and place orders. The billing screen summarizes the order history.",
-    image: "/img/placeholder-image-1.webp",
-    technologies: ["Flutter", "Firebase", "E-commerce API", "Payment Gateway"],
-    githubUrl: null,
-    liveUrl:
-      "https://play.google.com/store/apps/details?id=com.anany.souq1&pcampaignid=web_share",
-    featured: true,
-    stats: { downloads: "30K+", rating: "4.1", users: "15K+" },
-    category: "E-commerce",
-  },
-  {
     title: "Agent Panel",
-    date: "2023-05-10",
+    date: "2021",
     description:
-      "The system features a dynamic Dashboard View for a quick overview. It ensures instant client-agent communication with a Real-time Chat and boosts efficiency with Quick Answers and an Advanced Database Search for streamlined operations after working hours, delivering pre-recorded responses.",
+      "Agent dashboard for the same conversation graph as GLC Quick.",
     image: "/img/placeholder-image-2.webp",
-    technologies: [
-      "React",
-      "Node.js",
-      "Real-time Chat",
-      "Dashboard",
-      "Database",
-    ],
+    technologies: ["Flutter", "Firebase"],
     githubUrl: null,
     liveUrl: "https://glcex.glcpaints.com:9009/#/",
     featured: false,
-    stats: { users: "5K+", rating: "4.5", downloads: "N/A" },
+    stats: {},
     category: "Business Tools",
   },
   {
-    title: "Dolato Ice Cream App",
-    date: "2023-09-15",
+    title: "GameBoo",
+    date: "2025",
     description:
-      "Developed a visually appealing interface for showcasing Ice Cream Mini Sticks and Ice Cakes. Implemented easy order placement, address selection, and pick-up/delivery options. Integrated a branch locator and loyalty points system. Also includes point of sale functionality for enhanced customer experience.",
-    image: "/img/dd.webp",
-    technologies: [
-      "Flutter",
-      "Google Maps",
-      "Payment Integration",
-      "POS System",
-    ],
+      "Independent Flutter game platform. Useful as an experiment in game loops and Firebase config — not enterprise work.",
+    image: "/img/game_view.webp",
+    technologies: ["Flutter", "Firebase"],
+    githubUrl: null,
+    liveUrl:
+      "https://play.google.com/store/apps/details?id=com.abdoanany.gameboo&pli=1",
+    featured: false,
+    stats: {},
+    category: "Independent",
+  },
+  {
+    title: "سوق الجملة",
+    date: "2023",
+    description: "Wholesale catalog, cart, and checkout on Flutter.",
+    image: "/img/placeholder-image-1.webp",
+    technologies: ["Flutter"],
+    githubUrl: null,
+    liveUrl:
+      "https://play.google.com/store/apps/details?id=com.anany.souq1&pcampaignid=web_share",
+    featured: false,
+    stats: {},
+    category: "Independent",
+  },
+  {
+    title: "Dolato",
+    date: "2021",
+    description:
+      "Ordering, branch locator, and loyalty for an ice-cream brand.",
+    image: "/img/dd.jpg",
+    technologies: ["Flutter", "Maps"],
     githubUrl: null,
     liveUrl: "https://youtu.be/1E5zrQcyINE",
     featured: false,
-    stats: { downloads: "20K+", rating: "4.3", users: "12K+" },
-    category: "Food & Beverage",
+    stats: {},
+    category: "Independent",
   },
   {
-    title: "Muslim Life - Islamic App",
-    date: "2023-07-05",
-    description:
-      "This Islamic app serves as a comprehensive tool for users to stay informed about prayer times, Qibla direction, and engage in the worship and praise of God. It facilitates a convenient and spiritual experience by providing accurate prayer timings and helping users find the Qibla direction.",
+    title: "Muslim Life",
+    date: "2023",
+    description: "Prayer times, Qibla, and daily worship tools.",
     image: "/img/placeholder-image.webp",
-    technologies: ["Flutter", "Location Services", "Prayer API", "Compass"],
+    technologies: ["Flutter", "Location"],
     githubUrl: null,
     liveUrl: "https://play.google.com/store/apps/details?id=com.anany.azkar",
     featured: false,
-    stats: { downloads: "40K+", rating: "4.6", users: "20K+" },
-    category: "Lifestyle",
-  },
-  {
-    title: "Task Management Platform",
-    date: "2024-01-15",
-    description:
-      "A powerful productivity application with offline-first architecture, real-time collaboration features, and advanced project management tools. Built with clean architecture principles.",
-    image:
-      "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop",
-    technologies: ["Flutter", "SQLite", "Provider", "REST API", "WebSocket"],
-    githubUrl: "https://github.com/AbdoAnany/task-manager",
-    liveUrl: "https://taskmanager-demo.web.app",
-    featured: false,
-    stats: { users: "3K+", rating: "4.6", downloads: "8K+" },
-    category: "Productivity",
+    stats: {},
+    category: "Independent",
   },
   // {
   //   title: "Weather Forecast App",
@@ -215,20 +166,6 @@ export const projects: Project[] = [
   //   stats: { users: "8K+", rating: "4.9", downloads: "15K+" },
   //   category: "Social",
   // },
-  {
-    title: "Delivery Management System",
-    date: "2023-12-08",
-    description:
-      "End-to-end logistics solution for tracking deliveries, managing routes, and optimizing driver schedules in real-time with detailed analytics.",
-    image:
-      "https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=600&h=400&fit=crop",
-    technologies: ["Flutter", "Google Maps API", "Firebase", "BLoC"],
-    githubUrl: "https://github.com/AbdoAnany/delivery-system",
-    liveUrl: "https://delivery-app-demo.web.app",
-    featured: false,
-    stats: { users: "2K+", rating: "4.7", downloads: "5K+" },
-    category: "E-commerce",
-  },
 ];
 
 // Helper function to get featured projects

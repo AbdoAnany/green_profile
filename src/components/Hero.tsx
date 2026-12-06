@@ -70,19 +70,19 @@ const Hero = () => {
             <div className="space-y-3 sm:space-y-4">
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-tight">
                 <span className="text-white block animate-slide-in-left">
-                  Creative
+                  {heroData.headline[0]}
                 </span>
                 <span
                   className="text-gradient block animate-slide-in-right"
                   style={{ animationDelay: "0.2s" }}
                 >
-                  {heroData.profile.subtitle}
+                  {heroData.headline[1]}
                 </span>
                 <span
                   className="text-white block animate-slide-in-left"
                   style={{ animationDelay: "0.4s" }}
                 >
-                  Developer
+                  {heroData.headline[2]}
                 </span>
               </h1>
 
@@ -145,6 +145,7 @@ const Hero = () => {
               <a
                 href={heroData.social.resume}
                 target="_blank"
+                rel="noopener noreferrer"
                 download
                 className="w-12 h-12 glass-card rounded-full flex items-center justify-center text-white/70 hover:text-white transition-colors hover:scale-110 transform duration-300"
               >
@@ -164,7 +165,7 @@ const Hero = () => {
                   <img
                     src={heroData.profile.image}
                     alt={heroData.profile.imageAlt}
-                    className="w-full h-full object-cover rounded-full border-2 border-yellow-400/50"
+                    className="w-full h-full object-cover object-[center_20%] rounded-full border-2 border-yellow-400/50"
                   />
                 </div>
 
@@ -193,38 +194,19 @@ const Hero = () => {
           className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 animate-fade-in"
           style={{ animationDelay: "0.6s" }}
         >
-          <div className="text-center glass-card glass-card-hover p-6 rounded-2xl">
-            <div className="text-4xl font-bold text-gradient mb-2">
-              {heroData.stats.experience}
+          {heroData.stats.map((item) => (
+            <div
+              key={item.label}
+              className="text-center glass-card glass-card-hover p-6 rounded-2xl"
+            >
+              <div className="text-4xl font-bold text-gradient mb-2">
+                {item.value}
+              </div>
+              <div className="text-sm text-white/60 uppercase tracking-wider">
+                {item.label}
+              </div>
             </div>
-            <div className="text-sm text-white/60 uppercase tracking-wider">
-              Years Experience
-            </div>
-          </div>
-          <div className="text-center glass-card glass-card-hover p-6 rounded-2xl">
-            <div className="text-4xl font-bold text-gradient mb-2">
-              {heroData.stats.projects}
-            </div>
-            <div className="text-sm text-white/60 uppercase tracking-wider">
-              Projects
-            </div>
-          </div>
-          <div className="text-center glass-card glass-card-hover p-6 rounded-2xl">
-            <div className="text-4xl font-bold text-gradient mb-2">
-              {heroData.stats.technologies}
-            </div>
-            <div className="text-sm text-white/60 uppercase tracking-wider">
-              Technologies
-            </div>
-          </div>{" "}
-          <div className="text-center glass-card glass-card-hover p-6 rounded-2xl">
-            <div className="text-4xl font-bold text-gradient mb-2">
-              {heroData.stats.satisfaction}
-            </div>
-            <div className="text-sm text-white/60 uppercase tracking-wider">
-              Satisfaction
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

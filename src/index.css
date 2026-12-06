@@ -87,13 +87,15 @@
   * {
     @apply border-border;
   }  body {
-    @apply bg-background text-foreground font-poppins;
-    background: linear-gradient(135deg, #111827 0%, #1f2937 30%, #0f172a 70%, #0a0f1c 100%);
+    @apply bg-background text-foreground;
+    background: #07080c;
+    color: #eef3f1;
     min-height: 100vh;
   }
   
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 }
 
